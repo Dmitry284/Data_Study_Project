@@ -1,0 +1,15 @@
+*.csv
+
+.ipynb_checkpoints/
+*.ipynb
+
+__pycache__/
+*.pyc
+*.pyo
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp

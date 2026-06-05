@@ -4,23 +4,19 @@ import random
 import os
 
 def generate_dirty_data(n=1000, seed=42):
-    """Генерирует реалистичный грязный датасет"""
     np.random.seed(seed)
-    
-    # Регионы с мусором
-    regions_clean = ['Москва', 'Санкт-Петербург', 'Казань', 'Екатеринбург', 'Новосибирск', 'Краснодар']
+
+    regions_clean = ['Москва', 'Санкт-Петербург', 'Казань', 'Екатеринбург', 'Новосибирск', 'Краснодар', 'Уфа','Челябинск','Владивосток']
     regions_dirty = []
     for r in np.random.choice(regions_clean, n):
         noise = random.choice([r, r.lower(), r.upper(), f' {r} ', f'{r}  ', np.nan])
         regions_dirty.append(noise)
-    
-    # Годы (смесь типов)
+
     years = []
-    for y in np.random.choice([2018, 2019, 2020, 2021, 2022, 2023], n):
+    for y in np.random.choice([2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], n):
         noise = random.choice([y, str(y), f'{y}.0', np.nan])
         years.append(noise)
-    
-    # Числа с разделителями
+
     values = []
     for v in np.random.randint(100, 10000, n):
         noise = random.choice([v, str(v), f'{v:,}'.replace(',', ' '), f'{v:,}'.replace(',', '.'), f'{v} руб.', np.nan])
@@ -40,7 +36,6 @@ def generate_dirty_data(n=1000, seed=42):
     
     print(f"Файл создан: {output_path}")
     print(f"Строк: {len(df)}, Колонок: {len(df.columns)}")
-    print(f"Пропусков: {df.isna().sum().sum()}, Дубликатов: {df.duplicated().sum()}")
     return output_path
 
 if __name__ == "__main__":

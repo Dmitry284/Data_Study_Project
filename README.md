@@ -1,3 +1,3 @@
-1. `python generate_data.py` — создаст dirty_data.csv
-2. Открыть Jupyter, подключиться к dirty_data.csv
-3. Очистить, проанализировать
+Скрипт генерирующий разнородные данные (включая пропуски, дубли, разные регистры) для дальнейшего анализ в csv файл
+`python generate_data.py` — создает dirty_data.csv
+
